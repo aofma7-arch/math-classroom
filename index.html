@@ -1,85 +1,145 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3f0">
-  <title>나의 수업 자료실 | 수학 수업방</title>
-  <style>
-    :root{--paper:#f4f3f0;--card:#fff;--ink:#20211f;--muted:#696b66;--line:#deded9;--accent:#3f5149;--soft:#e9ece8;--max:1000px}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:18px;line-height:1.7}
-    a{color:inherit} a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #718879;outline-offset:4px}
-    .wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.topbar{border-bottom:1px solid var(--line)}.topbar-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:16px;font-weight:750;letter-spacing:-.03em;text-decoration:none}.nav{display:flex;gap:24px}.nav a{font-size:15px;text-decoration:none;color:#535650}.nav a:hover{text-decoration:underline;text-underline-offset:5px}
-    main{padding:70px 0 96px}.intro{max-width:700px;margin-bottom:52px}.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:0 0 12px}h1{font-size:clamp(40px,7vw,68px);line-height:1.12;letter-spacing:-.065em;margin:0 0 16px;font-weight:760}.lead{font-size:20px;color:#535650;margin:0}.today{background:var(--accent);color:white;border-radius:12px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:20px}.today .eyebrow{color:#d4ddd7}.today h2{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.04em}.today p{margin:0;color:#e2e7e3}.pill{white-space:nowrap;border:1px solid #aab8ad;border-radius:30px;padding:9px 16px;font-size:14px;color:#fff}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px;min-height:210px}.card h2{font-size:21px;letter-spacing:-.03em;margin:0 0 16px}.card p{margin:0;color:#51534e}.card .small{font-size:15px;color:var(--muted);margin-top:12px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.count{font-size:13px;color:var(--muted)}.empty{display:flex;align-items:center;gap:12px;padding:15px 16px;background:#f6f6f4;border-radius:8px;color:#555851}.dot{width:8px;height:8px;background:#9b9e98;border-radius:50%;flex:none}.search-area{margin-top:20px;border-top:1px solid var(--line);padding-top:30px}.search-form{display:flex;gap:10px;margin-top:12px}.search-form input{font:inherit;font-size:16px;min-width:0;flex:1;padding:12px 14px;border:1px solid #c9cbc5;border-radius:7px;background:white}.search-form button{font:inherit;font-size:15px;font-weight:700;color:white;background:var(--ink);border:0;border-radius:7px;padding:10px 18px;cursor:pointer}.search-result{font-size:15px;color:#41443e;min-height:26px;margin:8px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:14px}.footer-inner{display:flex;justify-content:space-between;gap:16px}
-    @media(max-width:650px){.wrap{width:min(100% - 36px,var(--max))}.topbar-inner{height:auto;min-height:68px;align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:3px}.nav{width:100%;gap:17px;overflow:auto;padding:4px 0}.nav a{font-size:14px;white-space:nowrap}main{padding:45px 0 64px}.intro{margin-bottom:34px}.lead{font-size:18px}.today{padding:24px;align-items:flex-start;flex-direction:column;gap:16px}.today h2{font-size:26px}.grid{grid-template-columns:1fr;gap:14px}.card{padding:22px;min-height:0}.search-form{align-items:stretch}.search-form button{padding-inline:14px}.footer-inner{flex-direction:column;gap:4px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학 수업방</title>
+<style>
+:root{--paper:#f5f4f1;--ink:#242622;--muted:#60645d;--line:#dcded7;--bright:#d9f3ad;--accent:#38513b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 Pretendard,"Apple SD Gothic Neo",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px} :focus-visible{outline:3px solid #52764a}
+.wrap{width:min(1000px,calc(100% - 40px));margin:auto}.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:72px}.brand{font-weight:800;text-decoration:none}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{font-size:16px;text-decoration:none}.nav a:hover{text-decoration:underline}
+main{padding:60px 0 80px}.intro{margin-bottom:40px}.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}h1{font-size:clamp(42px,7vw,72px);line-height:1.13;letter-spacing:-.06em;margin:0 0 14px}h2{font-size:26px;letter-spacing:-.035em;line-height:1.35;margin:0 0 16px}p{margin:0 0 12px}.lead{color:var(--muted);font-size:21px}.today{background:var(--bright);border:1px solid #bad58e;border-radius:14px;padding:30px 34px;margin-bottom:20px}.today .eyebrow{color:var(--accent)}.today h2{font-size:32px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:18px}.empty{color:var(--muted);background:#f4f5f1;border-radius:8px;padding:12px 16px}.today .empty{background:#eef8da;color:#354b28}.item{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item:first-child{border-top:0}.item h3{font-size:20px;margin:0}.meta{color:var(--muted);font-size:15px}.bodytext{white-space:pre-wrap}.download{display:inline-block;margin-top:8px;font-size:16px;font-weight:700;color:var(--accent)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:white;color:var(--ink);font-weight:700}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}input,textarea,select{width:100%;border:1px solid #bfc4ba;border-radius:8px;padding:10px 12px;background:white;color:var(--ink);min-width:0}textarea{min-height:100px;resize:vertical}label{display:block;font-weight:650;margin:12px 0 4px}.search{display:flex;gap:10px}.search input{flex:1}.status{font-size:16px;color:var(--muted);overflow-wrap:anywhere}.admin{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}summary{cursor:pointer;font-weight:700}.editor{margin-top:16px}.editor form{margin:18px 0}.editrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.editrow button{padding:5px 10px;font-size:15px}.editrow span{min-width:0}.help{font-size:15px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:15px}[hidden]{display:none!important}
+@media(max-width:650px){.bar .wrap{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}.nav{gap:14px}.nav a{font-size:15px}main{padding:38px 0 54px}.today,.card{padding:22px}.today h2{font-size:27px}.editrow{flex-wrap:wrap}}
+</style>
+<script src="content.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#home">수학 수업방</a>
-      <nav class="nav" aria-label="주요 메뉴">
-        <a href="#materials">수업자료</a><a href="#notices">공지</a><a href="#schedule">일정</a><a href="#about">소개</a>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap" id="home">
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">수학 · 함께 배우는 공간</p>
-      <h1 id="page-title">나의 수업 자료실</h1>
-      <p class="lead">궁금한 것을 함께 탐구합니다.</p>
-    </section>
-    <section class="today" id="materials" aria-labelledby="today-title" data-search="오늘 수업자료 수업 자료 수학 자료 준비 중">
-      <div><p class="eyebrow">오늘 먼저 확인하세요</p><h2 id="today-title">오늘 수업자료</h2><p>수업에 필요한 자료를 이곳에서 확인할 수 있어요.</p></div>
-      <span class="pill">자료 준비 중</span>
-    </section>
-    <div class="grid">
-      <section class="card" id="notices" aria-labelledby="notice-title" data-search="공지사항 공지 안내 준비 중">
-        <div class="section-head"><h2 id="notice-title">공지사항</h2><span class="count">새 소식</span></div>
-        <div class="empty"><span class="dot" aria-hidden="true"></span><span>등록된 공지가 없습니다.</span></div>
-        <p class="small">새로운 안내가 생기면 여기에 올릴게요.</p>
-      </section>
-      <section class="card" id="schedule" aria-labelledby="schedule-title" data-search="공개 일정 수업 일정 날짜 장소 준비 중">
-        <div class="section-head"><h2 id="schedule-title">공개 일정</h2><span class="count">예정된 일정</span></div>
-        <div class="empty"><span class="dot" aria-hidden="true"></span><span>공개된 일정이 없습니다.</span></div>
-        <p class="small">날짜와 장소가 정해진 일정만 안내합니다.</p>
-      </section>
-      <section class="card" id="about" aria-labelledby="about-title" data-search="자기소개 수학 수업방 궁금한 것을 함께 탐구합니다">
-        <h2 id="about-title">수업방 소개</h2>
-        <p>수학 수업방입니다.<br>궁금한 것을 함께 탐구합니다.</p>
-        <p class="small">교과 · 수학</p>
-      </section>
-      <section class="card" id="downloads" aria-labelledby="downloads-title" data-search="수업자료 다운로드 파일 자료 준비 중">
-        <h2 id="downloads-title">수업자료 받기</h2>
-        <div class="empty"><span class="dot" aria-hidden="true"></span><span>자료 준비 중</span></div>
-        <p class="small">자료가 등록되면 파일 형식과 함께 받을 수 있어요.</p>
-      </section>
-    </div>
-    <section class="search-area" aria-labelledby="search-title">
-      <h2 id="search-title">자료와 안내 찾기</h2>
-      <form class="search-form" role="search" id="search-form">
-        <label class="sr-only" for="query">검색어</label><input id="query" name="q" type="search" placeholder="예: 오늘 수업자료, 공지" autocomplete="off">
-        <button type="submit">검색</button>
-      </form>
-      <p class="search-result" id="search-result" aria-live="polite"></p>
-    </section>
-  </main>
-  <footer><div class="wrap footer-inner"><span>수학 수업방 · 나의 수업 자료실</span><span>학생을 위한 수업 안내</span></div></footer>
-  <script>
-    const form=document.getElementById('search-form');
-    const input=document.getElementById('query');
-    const result=document.getElementById('search-result');
-    form.addEventListener('submit',event=>{
-      event.preventDefault();
-      const query=input.value.trim().toLocaleLowerCase('ko');
-      if(!query){result.textContent='검색어를 입력해 주세요.';input.focus();return;}
-      const match=[...document.querySelectorAll('[data-search]')].find(section=>section.dataset.search.toLocaleLowerCase('ko').includes(query));
-      if(match){result.textContent='관련 항목으로 이동합니다.';match.scrollIntoView({behavior:'smooth',block:'center'});match.setAttribute('tabindex','-1');match.focus({preventScroll:true});}
-      else result.textContent='일치하는 항목이 없습니다. 다른 검색어를 입력해 주세요.';
-    });
-  </script>
+<header class="bar"><div class="wrap"><a class="brand" href="#home">수학 수업방</a><nav class="nav" aria-label="주요 메뉴"><a href="#materials">수업자료</a><a href="#notices">공지</a><a href="#schedule">일정</a><a href="#about">소개</a></nav></div></header>
+<main class="wrap" id="home">
+<section class="intro"><p class="eyebrow">수학 · 함께 배우는 공간</p><h1>수학 수업방</h1><p class="lead">궁금한 것을 함께 탐구합니다.</p></section>
+<section class="today" id="materials"><p class="eyebrow">오늘 먼저 확인하세요</p><h2>오늘 수업자료</h2><div id="today-list"></div></section>
+<section class="card" id="downloads"><h2>전체 수업자료</h2><div id="file-list"></div></section>
+<section class="card" id="notices"><h2>공지사항</h2><div id="notice-list"></div></section>
+<section class="card" id="schedule"><h2>공개 일정</h2><div id="schedule-list"></div></section>
+<section class="card" id="about"><h2>수업방 소개</h2><p>수학 수업방입니다.<br>궁금한 것을 함께 탐구합니다.</p></section>
+<section class="card"><h2>자료와 안내 찾기</h2><form class="search" id="search"><input id="query" type="search" aria-label="검색어" placeholder="자료명이나 공지 검색" required><button class="primary">검색</button></form><div id="results" aria-live="polite"></div></section>
+<details class="admin" id="admin"><summary>수업방 관리</summary>
+<div class="editor">
+<p class="help">공개할 공지, 일정, 수업자료를 작성하고 GitHub에 게시합니다. 학생 개인정보는 입력하지 마세요.</p>
+<button type="button" id="load">최신 내용 불러오기</button>
+<p class="status" id="admin-status" role="status"></p>
+<div id="editor-body" hidden>
+<form id="entry-form">
+<h2 id="form-title">새 항목 등록</h2>
+<label for="kind">종류</label><select id="kind"><option value="notices">공지</option><option value="schedule">일정</option><option value="files">수업자료</option></select>
+<label for="entry-name">제목</label><input id="entry-name" required maxlength="120">
+<label for="entry-date">날짜</label><input id="entry-date" type="date" required>
+<div id="place-field" hidden><label for="place">장소</label><input id="place" maxlength="120"></div>
+<div id="text-field"><label for="entry-text">내용</label><textarea id="entry-text" maxlength="4000"></textarea></div>
+<div id="file-field" hidden><label for="file">첨부 파일</label><input id="file" type="file"><p class="help">전체 첨부 용량은 700KB까지입니다. 수정할 때 파일을 고르지 않으면 기존 파일을 유지합니다.</p></div>
+<div class="toolbar"><button class="primary" type="submit">목록에 저장</button><button type="button" id="cancel" hidden>수정 취소</button></div>
+</form>
+<h2>등록 목록</h2><div id="edit-list"></div>
+<h2 style="margin-top:24px">변경사항 게시</h2>
+<p class="help">GitHub에서 이 저장소에만 접근하는 fine-grained 토큰을 만들고 Contents 권한을 Read and write로 설정하세요. 토큰은 이 화면에 저장하지 않으며 게시 요청에만 사용합니다. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">토큰 만들기</a></p>
+<label for="token">GitHub 토큰</label><input id="token" type="password" autocomplete="off" spellcheck="false">
+<button type="button" class="primary" id="publish" style="margin-top:12px">GitHub에 게시</button>
+</div></div></details>
+</main>
+<footer><div class="wrap">수학 수업방 · 학생을 위한 수업 안내</div></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const emptyData=()=>({notices:[],schedule:[],files:[]});
+let content=window.CLASSROOM_CONTENT||emptyData(), sha='', editing=null, dirty=false;
+const repoApi='https://api.github.com/repos/aofma7-arch/math-classroom/contents/content.js';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function element(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function itemNode(item,kind){
+ const box=element('article',undefined,'item');box.append(element('h3',item.title));
+ box.append(element('p',item.date+(item.place?' · '+item.place:''),'meta'));
+ if(item.text)box.append(element('p',item.text,'bodytext'));
+ if(kind==='files'&&item.data&&item.filename){
+  const a=element('a',item.filename+' · '+(item.filename.includes('.')?item.filename.split('.').pop().toUpperCase():'파일')+' 받기','download');
+  a.href='data:application/octet-stream;base64,'+item.data;a.download=item.filename;box.append(a);
+ }
+ return box
+}
+function renderList(id,items,kind,message){
+ const target=byId(id);target.replaceChildren();
+ if(!items.length){target.append(element('p',message,'empty'));return}
+ items.forEach(item=>target.append(itemNode(item,kind)));
+}
+function render(){
+ renderList('today-list',content.files.filter(x=>x.date===today()),'files','자료 준비 중');
+ renderList('file-list',content.files,'files','자료 준비 중');
+ renderList('notice-list',content.notices,'notices','등록된 공지가 없습니다.');
+ renderList('schedule-list',content.schedule,'schedule','공개된 일정이 없습니다.');
+}
+byId('search').addEventListener('submit',e=>{
+ e.preventDefault();const q=byId('query').value.trim().toLowerCase(), out=byId('results');out.replaceChildren();if(!q)return;
+ let count=0;for(const kind of ['files','notices','schedule'])for(const item of content[kind]){
+  if([item.title,item.text,item.date,item.place,item.filename].join(' ').toLowerCase().includes(q)){out.append(itemNode(item,kind));count++}
+ }
+ if(!count)out.append(element('p','일치하는 항목이 없습니다.','status'));
+});
+const status=msg=>byId('admin-status').textContent=msg;
+function bytes64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
+function decode64(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
+function serialize(){return 'window.CLASSROOM_CONTENT = '+JSON.stringify(content,null,2)+';\n'}
+function resetForm(){editing=null;byId('entry-form').reset();byId('entry-date').value=today();byId('kind').disabled=false;byId('cancel').hidden=true;byId('form-title').textContent='새 항목 등록';updateFields()}
+function updateFields(){const k=byId('kind').value;byId('place-field').hidden=k!=='schedule';byId('place').required=k==='schedule';byId('file-field').hidden=k!=='files';byId('text-field').hidden=k==='files'}
+byId('kind').addEventListener('change',updateFields);byId('cancel').onclick=resetForm;resetForm();
+function renderEditor(){
+ const list=byId('edit-list');list.replaceChildren();
+ for(const [kind,label] of [['notices','공지'],['schedule','일정'],['files','자료']])content[kind].forEach((item,i)=>{
+  const row=element('div',undefined,'editrow'),name=element('span',label+' · '+item.title),actions=element('div',undefined,'toolbar');
+  const edit=element('button','수정');edit.type='button';edit.onclick=()=>{editing={kind,i};byId('kind').value=kind;byId('kind').disabled=true;byId('entry-name').value=item.title;byId('entry-date').value=item.date;byId('entry-text').value=item.text||'';byId('place').value=item.place||'';byId('file').value='';byId('cancel').hidden=false;byId('form-title').textContent='항목 수정';updateFields();byId('entry-name').focus()};
+  const del=element('button','삭제');del.type='button';del.onclick=()=>{if(confirm('이 항목을 편집 목록에서 삭제할까요?')){content[kind].splice(i,1);dirty=true;resetForm();renderEditor();status('삭제했습니다. 공개하려면 게시해 주세요.')}};
+  actions.append(edit,del);row.append(name,actions);list.append(row);
+ });if(!list.childElementCount)list.append(element('p','등록된 항목이 없습니다.','help'))
+}
+byId('load').onclick=async()=>{
+ if(dirty&&!confirm('게시하지 않은 변경을 버리고 최신 내용을 불러올까요?'))return;
+ status('불러오는 중입니다.');
+ try{
+  const res=await fetch(repoApi,{cache:'no-store'});if(!res.ok)throw Error('GitHub 응답 '+res.status);
+  const f=await res.json(), raw=decode64(f.content), prefix='window.CLASSROOM_CONTENT = ';
+  if(!raw.startsWith(prefix))throw Error('자료 형식을 확인해 주세요.');
+  const parsed=JSON.parse(raw.slice(prefix.length).trim().replace(/;$/,''));
+  if(!['notices','schedule','files'].every(k=>Array.isArray(parsed[k])))throw Error('자료 형식을 확인해 주세요.');
+  content=parsed;sha=f.sha;dirty=false;byId('editor-body').hidden=false;resetForm();render();renderEditor();status('최신 내용을 불러왔습니다.')
+ }catch(e){status('불러오기 실패 · '+e.message)}
+};
+byId('entry-form').onsubmit=async e=>{
+ e.preventDefault();const kind=byId('kind').value,item={title:byId('entry-name').value.trim(),date:byId('entry-date').value};
+ if(!item.title)return;
+ if(kind==='schedule')item.place=byId('place').value.trim();
+ if(kind!=='files')item.text=byId('entry-text').value.trim();
+ if(kind==='files'){
+  const file=byId('file').files[0],old=editing?content.files[editing.i]:null;
+  if(file){if(file.size>700*1024){status('첨부 파일은 700KB 이하로 선택해 주세요.');return}item.filename=file.name;item.data=bytes64(new Uint8Array(await file.arrayBuffer()))}
+  else if(old){item.filename=old.filename;item.data=old.data}
+  else{status('첨부 파일을 선택해 주세요.');return}
+ }
+ const next=JSON.parse(JSON.stringify(content));if(editing)next[kind][editing.i]=item;else next[kind].unshift(item);
+ const total=next.files.reduce((n,f)=>n+(f.data||'').length,0);
+ if(total>950000){status('전체 첨부 용량이 한도를 넘었습니다. 기존 자료를 정리해 주세요.');return}
+ content=next;dirty=true;resetForm();render();renderEditor();status('편집 목록에 저장했습니다. 게시하면 학생에게 공개됩니다.')
+};
+byId('publish').onclick=async()=>{
+ const token=byId('token').value.trim();if(!token){status('GitHub 토큰을 입력해 주세요.');return}
+ if(!sha||!dirty){status('최신 내용을 불러오고 변경사항을 저장해 주세요.');return}
+ if(!confirm('현재 변경사항을 공개 GitHub 저장소에 게시할까요?'))return;
+ const btn=byId('publish');btn.disabled=true;status('게시 중입니다.');
+ try{
+  const res=await fetch(repoApi,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'Update classroom content',content:bytes64(new TextEncoder().encode(serialize())),sha,branch:'main'})});
+  if(!res.ok)throw Error(res.status===409?'다른 변경이 있습니다. 내용을 보관한 뒤 최신 내용을 다시 불러오세요.':'GitHub 응답 '+res.status);
+  const data=await res.json();sha=data.content.sha;dirty=false;status('게시했습니다. GitHub Pages 반영까지 잠시 걸릴 수 있습니다.')
+ }catch(e){status('게시 실패 · '+e.message)}finally{byId('token').value='';btn.disabled=false}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+render();
+</script>
 </body>
 </html>
