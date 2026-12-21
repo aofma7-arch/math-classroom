@@ -6,30 +6,24 @@
 <title>수학 수업방</title>
 <style>
 :root{--paper:#f5f4f1;--ink:#242622;--muted:#60645d;--line:#dcded7;--bright:#d9f3ad;--accent:#38513b}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 Pretendard,"Apple SD Gothic Neo",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px} :focus-visible{outline:3px solid #52764a}
-.wrap{width:min(1000px,calc(100% - 40px));margin:auto}.bar{border-bottom:1px solid var(--line)}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:72px}.brand{font-weight:800;text-decoration:none}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{font-size:16px;text-decoration:none}.nav a:hover{text-decoration:underline}
-main{padding:60px 0 80px}.intro{margin-bottom:40px}.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}h1{font-size:clamp(42px,7vw,72px);line-height:1.13;letter-spacing:-.06em;margin:0 0 14px}h2{font-size:26px;letter-spacing:-.035em;line-height:1.35;margin:0 0 16px}p{margin:0 0 12px}.lead{color:var(--muted);font-size:21px}.today{background:var(--bright);border:1px solid #bad58e;border-radius:14px;padding:30px 34px;margin-bottom:20px}.today .eyebrow{color:var(--accent)}.today h2{font-size:32px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:18px}.empty{color:var(--muted);background:#f4f5f1;border-radius:8px;padding:12px 16px}.today .empty{background:#eef8da;color:#354b28}.item{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item:first-child{border-top:0}.item h3{font-size:20px;margin:0}.meta{color:var(--muted);font-size:15px}.bodytext{white-space:pre-wrap}.download{display:inline-block;margin-top:8px;font-size:16px;font-weight:700;color:var(--accent)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:white;color:var(--ink);font-weight:700}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}input,textarea,select{width:100%;border:1px solid #bfc4ba;border-radius:8px;padding:10px 12px;background:white;color:var(--ink);min-width:0}textarea{min-height:100px;resize:vertical}label{display:block;font-weight:650;margin:12px 0 4px}.search{display:flex;gap:10px}.search input{flex:1}.status{font-size:16px;color:var(--muted);overflow-wrap:anywhere}.admin{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}summary{cursor:pointer;font-weight:700}.editor{margin-top:16px}.editor form{margin:18px 0}.editrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.editrow button{padding:5px 10px;font-size:15px}.editrow span{min-width:0}.help{font-size:15px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:15px}[hidden]{display:none!important}
-@media(max-width:650px){.bar .wrap{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}.nav{gap:14px}.nav a{font-size:15px}main{padding:38px 0 54px}.today,.card{padding:22px}.today h2{font-size:27px}.editrow{flex-wrap:wrap}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 Pretendard,"Apple SD Gothic Neo",sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px}:focus-visible{outline:3px solid #52764a}
+.wrap{width:min(1000px,calc(100% - 40px));margin:auto}.bar{border-bottom:1px solid var(--line)}.bar .wrap,.nav,.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar .wrap{justify-content:space-between;min-height:72px}.brand{font-weight:800;text-decoration:none}.nav a{font-size:16px;text-decoration:none}.nav a:hover{text-decoration:underline}
+main{padding:60px 0 80px}.intro{margin-bottom:40px}.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}h1{font-size:clamp(42px,7vw,72px);line-height:1.13;letter-spacing:-.06em;margin:0 0 14px}h2{font-size:26px;letter-spacing:-.035em;line-height:1.35;margin:0 0 16px}p{margin:0 0 12px}.lead,.help,.meta{color:var(--muted)}.today,.card{border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:18px;background:white}.today{background:var(--bright);border-color:#bad58e}.today h2{font-size:32px}.empty{background:#f4f5f1;border-radius:8px;padding:12px 16px;color:var(--muted)}.item{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.item h3{font-size:20px;margin:0}.meta,.help{font-size:15px}.bodytext{white-space:pre-wrap}.download{font-weight:700;color:var(--accent)}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:white;color:var(--ink);font-weight:700}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}input,textarea,select{width:100%;border:1px solid #bfc4ba;border-radius:8px;padding:10px 12px;background:white;color:var(--ink);min-width:0}textarea{min-height:100px}label{display:block;font-weight:650;margin:12px 0 4px}.search{display:flex;gap:10px}.search input{flex:1}.settings{border:1px solid var(--line);border-radius:14px;padding:24px;background:white;margin-bottom:24px}.editrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.editrow button{font-size:15px}.status{font-size:16px;color:var(--muted);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:15px}[hidden]{display:none!important}
+@media(max-width:650px){.bar .wrap{align-items:flex-start;padding:12px 0;gap:8px}.nav{gap:10px}.nav a{font-size:15px}main{padding:38px 0 54px}.today,.card,.settings{padding:22px}.today h2{font-size:27px}.editrow{flex-wrap:wrap}}
 </style>
 <script src="content.js"></script>
+<script src="firebase-config.js"></script>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="brand" href="#home">수학 수업방</a><nav class="nav" aria-label="주요 메뉴"><a href="#materials">수업자료</a><a href="#notices">공지</a><a href="#schedule">일정</a><a href="#about">소개</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="#home">수학 수업방</a><nav class="nav" aria-label="주요 메뉴"><a href="#materials">수업자료</a><a href="#notices">공지</a><a href="#schedule">일정</a><a href="#about">소개</a><button id="settings-toggle" aria-expanded="false" aria-controls="settings">설정</button></nav></div></header>
 <main class="wrap" id="home">
 <section class="intro"><p class="eyebrow">수학 · 함께 배우는 공간</p><h1>수학 수업방</h1><p class="lead">궁금한 것을 함께 탐구합니다.</p></section>
-<section class="today" id="materials"><p class="eyebrow">오늘 먼저 확인하세요</p><h2>오늘 수업자료</h2><div id="today-list"></div></section>
-<section class="card" id="downloads"><h2>전체 수업자료</h2><div id="file-list"></div></section>
-<section class="card" id="notices"><h2>공지사항</h2><div id="notice-list"></div></section>
-<section class="card" id="schedule"><h2>공개 일정</h2><div id="schedule-list"></div></section>
-<section class="card" id="about"><h2>수업방 소개</h2><p>수학 수업방입니다.<br>궁금한 것을 함께 탐구합니다.</p></section>
-<section class="card"><h2>자료와 안내 찾기</h2><form class="search" id="search"><input id="query" type="search" aria-label="검색어" placeholder="자료명이나 공지 검색" required><button class="primary">검색</button></form><div id="results" aria-live="polite"></div></section>
-<details class="admin" id="admin"><summary>수업방 관리</summary>
-<div class="editor">
-<p class="help">공개할 공지, 일정, 수업자료를 작성하고 GitHub에 게시합니다. 학생 개인정보는 입력하지 마세요.</p>
-<button type="button" id="load">최신 내용 불러오기</button>
+<section class="settings" id="settings" hidden>
+<h2>수업방 설정</h2>
+<p class="help">등록된 관리자 Google 계정으로 로그인하면 공지와 자료를 관리할 수 있습니다.</p>
+<div class="toolbar"><button class="primary" id="login">Google로 로그인</button><button id="logout" hidden>로그아웃</button><button id="close-settings">닫기</button></div>
 <p class="status" id="admin-status" role="status"></p>
-<div id="editor-body" hidden>
+<div id="editor" hidden>
 <form id="entry-form">
 <h2 id="form-title">새 항목 등록</h2>
 <label for="kind">종류</label><select id="kind"><option value="notices">공지</option><option value="schedule">일정</option><option value="files">수업자료</option></select>
@@ -37,109 +31,20 @@ button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px
 <label for="entry-date">날짜</label><input id="entry-date" type="date" required>
 <div id="place-field" hidden><label for="place">장소</label><input id="place" maxlength="120"></div>
 <div id="text-field"><label for="entry-text">내용</label><textarea id="entry-text" maxlength="4000"></textarea></div>
-<div id="file-field" hidden><label for="file">첨부 파일</label><input id="file" type="file"><p class="help">전체 첨부 용량은 700KB까지입니다. 수정할 때 파일을 고르지 않으면 기존 파일을 유지합니다.</p></div>
-<div class="toolbar"><button class="primary" type="submit">목록에 저장</button><button type="button" id="cancel" hidden>수정 취소</button></div>
+<div id="file-field" hidden><label for="file">첨부 파일</label><input id="file" type="file"><p class="help">파일당 최대 700KB입니다. 수정 시 파일을 선택하지 않으면 기존 파일을 유지합니다.</p></div>
+<div class="toolbar"><button class="primary" type="submit">공개 저장</button><button type="button" id="cancel" hidden>수정 취소</button></div>
 </form>
 <h2>등록 목록</h2><div id="edit-list"></div>
-<h2 style="margin-top:24px">변경사항 게시</h2>
-<p class="help">GitHub에서 이 저장소에만 접근하는 fine-grained 토큰을 만들고 Contents 권한을 Read and write로 설정하세요. 토큰은 이 화면에 저장하지 않으며 게시 요청에만 사용합니다. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">토큰 만들기</a></p>
-<label for="token">GitHub 토큰</label><input id="token" type="password" autocomplete="off" spellcheck="false">
-<button type="button" class="primary" id="publish" style="margin-top:12px">GitHub에 게시</button>
-</div></div></details>
+</div>
+</section>
+<section class="today" id="materials"><p class="eyebrow">오늘 먼저 확인하세요</p><h2>오늘 수업자료</h2><div id="today-list"></div></section>
+<section class="card" id="downloads"><h2>전체 수업자료</h2><div id="file-list"></div></section>
+<section class="card" id="notices"><h2>공지사항</h2><div id="notice-list"></div></section>
+<section class="card" id="schedule"><h2>공개 일정</h2><div id="schedule-list"></div></section>
+<section class="card" id="about"><h2>수업방 소개</h2><p>수학 수업방입니다.<br>궁금한 것을 함께 탐구합니다.</p></section>
+<section class="card"><h2>자료와 안내 찾기</h2><form class="search" id="search"><input id="query" type="search" aria-label="검색어" placeholder="자료명이나 공지 검색" required><button class="primary">검색</button></form><div id="results" aria-live="polite"></div></section>
 </main>
 <footer><div class="wrap">수학 수업방 · 학생을 위한 수업 안내</div></footer>
-<script>
-const byId=id=>document.getElementById(id);
-const emptyData=()=>({notices:[],schedule:[],files:[]});
-let content=window.CLASSROOM_CONTENT||emptyData(), sha='', editing=null, dirty=false;
-const repoApi='https://api.github.com/repos/aofma7-arch/math-classroom/contents/content.js';
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function element(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
-function itemNode(item,kind){
- const box=element('article',undefined,'item');box.append(element('h3',item.title));
- box.append(element('p',item.date+(item.place?' · '+item.place:''),'meta'));
- if(item.text)box.append(element('p',item.text,'bodytext'));
- if(kind==='files'&&item.data&&item.filename){
-  const a=element('a',item.filename+' · '+(item.filename.includes('.')?item.filename.split('.').pop().toUpperCase():'파일')+' 받기','download');
-  a.href='data:application/octet-stream;base64,'+item.data;a.download=item.filename;box.append(a);
- }
- return box
-}
-function renderList(id,items,kind,message){
- const target=byId(id);target.replaceChildren();
- if(!items.length){target.append(element('p',message,'empty'));return}
- items.forEach(item=>target.append(itemNode(item,kind)));
-}
-function render(){
- renderList('today-list',content.files.filter(x=>x.date===today()),'files','자료 준비 중');
- renderList('file-list',content.files,'files','자료 준비 중');
- renderList('notice-list',content.notices,'notices','등록된 공지가 없습니다.');
- renderList('schedule-list',content.schedule,'schedule','공개된 일정이 없습니다.');
-}
-byId('search').addEventListener('submit',e=>{
- e.preventDefault();const q=byId('query').value.trim().toLowerCase(), out=byId('results');out.replaceChildren();if(!q)return;
- let count=0;for(const kind of ['files','notices','schedule'])for(const item of content[kind]){
-  if([item.title,item.text,item.date,item.place,item.filename].join(' ').toLowerCase().includes(q)){out.append(itemNode(item,kind));count++}
- }
- if(!count)out.append(element('p','일치하는 항목이 없습니다.','status'));
-});
-const status=msg=>byId('admin-status').textContent=msg;
-function bytes64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
-function decode64(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
-function serialize(){return 'window.CLASSROOM_CONTENT = '+JSON.stringify(content,null,2)+';\n'}
-function resetForm(){editing=null;byId('entry-form').reset();byId('entry-date').value=today();byId('kind').disabled=false;byId('cancel').hidden=true;byId('form-title').textContent='새 항목 등록';updateFields()}
-function updateFields(){const k=byId('kind').value;byId('place-field').hidden=k!=='schedule';byId('place').required=k==='schedule';byId('file-field').hidden=k!=='files';byId('text-field').hidden=k==='files'}
-byId('kind').addEventListener('change',updateFields);byId('cancel').onclick=resetForm;resetForm();
-function renderEditor(){
- const list=byId('edit-list');list.replaceChildren();
- for(const [kind,label] of [['notices','공지'],['schedule','일정'],['files','자료']])content[kind].forEach((item,i)=>{
-  const row=element('div',undefined,'editrow'),name=element('span',label+' · '+item.title),actions=element('div',undefined,'toolbar');
-  const edit=element('button','수정');edit.type='button';edit.onclick=()=>{editing={kind,i};byId('kind').value=kind;byId('kind').disabled=true;byId('entry-name').value=item.title;byId('entry-date').value=item.date;byId('entry-text').value=item.text||'';byId('place').value=item.place||'';byId('file').value='';byId('cancel').hidden=false;byId('form-title').textContent='항목 수정';updateFields();byId('entry-name').focus()};
-  const del=element('button','삭제');del.type='button';del.onclick=()=>{if(confirm('이 항목을 편집 목록에서 삭제할까요?')){content[kind].splice(i,1);dirty=true;resetForm();renderEditor();status('삭제했습니다. 공개하려면 게시해 주세요.')}};
-  actions.append(edit,del);row.append(name,actions);list.append(row);
- });if(!list.childElementCount)list.append(element('p','등록된 항목이 없습니다.','help'))
-}
-byId('load').onclick=async()=>{
- if(dirty&&!confirm('게시하지 않은 변경을 버리고 최신 내용을 불러올까요?'))return;
- status('불러오는 중입니다.');
- try{
-  const res=await fetch(repoApi,{cache:'no-store'});if(!res.ok)throw Error('GitHub 응답 '+res.status);
-  const f=await res.json(), raw=decode64(f.content), prefix='window.CLASSROOM_CONTENT = ';
-  if(!raw.startsWith(prefix))throw Error('자료 형식을 확인해 주세요.');
-  const parsed=JSON.parse(raw.slice(prefix.length).trim().replace(/;$/,''));
-  if(!['notices','schedule','files'].every(k=>Array.isArray(parsed[k])))throw Error('자료 형식을 확인해 주세요.');
-  content=parsed;sha=f.sha;dirty=false;byId('editor-body').hidden=false;resetForm();render();renderEditor();status('최신 내용을 불러왔습니다.')
- }catch(e){status('불러오기 실패 · '+e.message)}
-};
-byId('entry-form').onsubmit=async e=>{
- e.preventDefault();const kind=byId('kind').value,item={title:byId('entry-name').value.trim(),date:byId('entry-date').value};
- if(!item.title)return;
- if(kind==='schedule')item.place=byId('place').value.trim();
- if(kind!=='files')item.text=byId('entry-text').value.trim();
- if(kind==='files'){
-  const file=byId('file').files[0],old=editing?content.files[editing.i]:null;
-  if(file){if(file.size>700*1024){status('첨부 파일은 700KB 이하로 선택해 주세요.');return}item.filename=file.name;item.data=bytes64(new Uint8Array(await file.arrayBuffer()))}
-  else if(old){item.filename=old.filename;item.data=old.data}
-  else{status('첨부 파일을 선택해 주세요.');return}
- }
- const next=JSON.parse(JSON.stringify(content));if(editing)next[kind][editing.i]=item;else next[kind].unshift(item);
- const total=next.files.reduce((n,f)=>n+(f.data||'').length,0);
- if(total>950000){status('전체 첨부 용량이 한도를 넘었습니다. 기존 자료를 정리해 주세요.');return}
- content=next;dirty=true;resetForm();render();renderEditor();status('편집 목록에 저장했습니다. 게시하면 학생에게 공개됩니다.')
-};
-byId('publish').onclick=async()=>{
- const token=byId('token').value.trim();if(!token){status('GitHub 토큰을 입력해 주세요.');return}
- if(!sha||!dirty){status('최신 내용을 불러오고 변경사항을 저장해 주세요.');return}
- if(!confirm('현재 변경사항을 공개 GitHub 저장소에 게시할까요?'))return;
- const btn=byId('publish');btn.disabled=true;status('게시 중입니다.');
- try{
-  const res=await fetch(repoApi,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:'Update classroom content',content:bytes64(new TextEncoder().encode(serialize())),sha,branch:'main'})});
-  if(!res.ok)throw Error(res.status===409?'다른 변경이 있습니다. 내용을 보관한 뒤 최신 내용을 다시 불러오세요.':'GitHub 응답 '+res.status);
-  const data=await res.json();sha=data.content.sha;dirty=false;status('게시했습니다. GitHub Pages 반영까지 잠시 걸릴 수 있습니다.')
- }catch(e){status('게시 실패 · '+e.message)}finally{byId('token').value='';btn.disabled=false}
-};
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-render();
-</script>
+<script src="app.js" defer></script>
 </body>
 </html>
