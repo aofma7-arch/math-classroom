@@ -30,6 +30,11 @@ service cloud.firestore {
       allow create, update: if isAdmin() && validEntry();
       allow delete: if isAdmin();
     }
+    match /classes/2-2/entries/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validEntry();
+      allow delete: if isAdmin();
+    }
     match /{document=**} {
       allow read, write: if false;
     }

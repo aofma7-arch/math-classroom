@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>수학 수업방(2-2)</title>
+  <link rel="stylesheet" href="desktop.css">
+  <script src="../firebase-config.js"></script>
+</head>
+<body data-collection="classes/2-2/entries">
+  <header class="topbar">
+    <a class="brand" href="./">수학 수업방(2-2)</a>
+    <div class="top-actions">
+      <a class="class-link" href="../">2-1 수업방</a>
+      <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">설정</button>
+    </div>
+  </header>
+  <main class="desktop" id="home">
+    <div class="wallpaper" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="desktop-content">
+      <div class="welcome">
+        <p class="eyebrow">2-2 · 수학</p>
+        <h1>수학 수업방(2-2)</h1>
+        <p>궁금한 것을 함께 탐구합니다.</p>
+      </div>
+      <section id="settings" class="settings" hidden>
+        <h2>2-2 수업방 설정</h2>
+        <p class="help">등록된 관리자 Google 계정으로 로그인하면 이 반의 공지와 자료를 관리할 수 있습니다.</p>
+        <div class="toolbar"><button id="login" type="button" class="primary">Google로 로그인</button><button id="logout" type="button" hidden>로그아웃</button><button id="close-settings" type="button">닫기</button></div>
+        <p id="admin-status" class="status" role="status"></p>
+        <div id="editor" hidden>
+          <form id="entry-form">
+            <h2 id="form-title">새 항목 등록</h2>
+            <label for="kind">종류</label><select id="kind"><option value="notices">공지</option><option value="schedule">일정</option><option value="files">수업자료</option></select>
+            <label for="entry-name">제목</label><input id="entry-name" required maxlength="120">
+            <label for="entry-date">날짜</label><input id="entry-date" type="date" required>
+            <div id="place-field" hidden><label for="place">장소</label><input id="place" maxlength="120"></div>
+            <div id="text-field"><label for="entry-text">내용</label><textarea id="entry-text" maxlength="4000"></textarea></div>
+            <div id="file-field" hidden><label for="file">첨부 파일</label><input id="file" type="file"><p class="help">파일당 최대 700KB입니다. 수정 시 파일을 선택하지 않으면 기존 파일을 유지합니다.</p></div>
+            <div class="toolbar"><button class="primary" type="submit">공개 저장</button><button id="cancel" type="button" hidden>수정 취소</button></div>
+          </form>
+          <h2>등록 목록</h2><div id="edit-list"></div>
+        </div>
+      </section>
+      <nav class="folders" aria-label="수업방 폴더">
+        <button class="folder featured" type="button" data-folder="materials"><span class="folder-icon green" aria-hidden="true"></span><span class="folder-name">오늘 수업자료</span><span class="folder-description">오늘의 학습</span></button>
+        <button class="folder" type="button" data-folder="downloads"><span class="folder-icon yellow" aria-hidden="true"></span><span class="folder-name">전체 수업자료</span><span class="folder-description">자료 다운로드</span></button>
+        <button class="folder" type="button" data-folder="notices"><span class="folder-icon blue" aria-hidden="true"></span><span class="folder-name">공지사항</span><span class="folder-description">수업 안내</span></button>
+        <button class="folder" type="button" data-folder="schedule"><span class="folder-icon peach" aria-hidden="true"></span><span class="folder-name">공개 일정</span><span class="folder-description">날짜와 장소</span></button>
+        <button class="folder" type="button" data-folder="about"><span class="folder-icon cream" aria-hidden="true"></span><span class="folder-name">수업방 소개</span></button>
+      </nav>
+      <p class="desktop-hint">폴더를 선택하여 내용을 확인하세요.</p>
+    </div>
+  </main>
+  <footer class="taskbar"><span class="task-label">수학 2-2</span><button type="button" data-folder="search-panel">자료 검색</button><time id="local-date"></time></footer>
+  <dialog id="folder-window" class="window" aria-labelledby="window-title">
+    <header class="window-bar"><span class="mini-folder" aria-hidden="true"></span><h2 id="window-title">폴더</h2><button id="close-window" type="button" aria-label="폴더 닫기">×</button></header>
+    <div class="window-body">
+      <section id="materials" class="folder-panel" hidden><div id="today-list"></div></section>
+      <section id="downloads" class="folder-panel" hidden><div id="file-list"></div></section>
+      <section id="notices" class="folder-panel" hidden><div id="notice-list"></div></section>
+      <section id="schedule" class="folder-panel" hidden><div id="schedule-list"></div></section>
+      <section id="about" class="folder-panel" hidden><p>수학 수업방(2-2)입니다.</p><p>궁금한 것을 함께 탐구합니다.</p></section>
+      <section id="search-panel" class="folder-panel" hidden><form class="search" id="search"><input id="query" type="search" aria-label="검색어" placeholder="자료와 공지 찾기" required><button class="primary">검색</button></form><div id="results" aria-live="polite"></div></section>
+    </div>
+  </dialog>
+  <script src="../app.js" defer></script>
+  <script src="desktop.js" defer></script>
+</body>
+</html>

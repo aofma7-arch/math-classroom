@@ -89,10 +89,10 @@ async function initialize(){
   const base='https://www.gstatic.com/firebasejs/13.5.1/';
   const [appSdk,authSdk,dbSdk]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const app=appSdk.initializeApp(window.CLASSROOM_FIREBASE_CONFIG),auth=authSdk.getAuth(app),db=dbSdk.getFirestore(app);
-  const collection=dbSdk.collection(db,'entries');
+  const collection=dbSdk.collection(db,document.body.dataset.collection||'entries');
   backend={
-   save:(id,item)=>id?dbSdk.setDoc(dbSdk.doc(db,'entries',id),item):dbSdk.addDoc(collection,item),
-   remove:id=>dbSdk.deleteDoc(dbSdk.doc(db,'entries',id))
+   save:(id,item)=>id?dbSdk.setDoc(dbSdk.doc(collection,id),item):dbSdk.addDoc(collection,item),
+   remove:id=>dbSdk.deleteDoc(dbSdk.doc(collection,id))
   };
   dbSdk.onSnapshot(collection,snapshot=>{
    entries=snapshot.docs.map(d=>({...d.data(),id:d.id}));render();
