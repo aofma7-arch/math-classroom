@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>수학 수업방(2-2)</title>
-  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="desktop.css?v=folder-count-1">
   <script src="../firebase-config.js"></script>
 </head>
 <body data-collection="classes/2-2/entries">
@@ -44,10 +44,10 @@
         </div>
       </section>
       <nav class="folders" aria-label="수업방 폴더">
-        <button class="folder featured" type="button" data-folder="materials"><span class="folder-icon green" aria-hidden="true"></span><span class="folder-name">오늘 수업자료</span><span class="folder-description">오늘의 학습</span></button>
-        <button class="folder" type="button" data-folder="downloads"><span class="folder-icon yellow" aria-hidden="true"></span><span class="folder-name">전체 수업자료</span><span class="folder-description">자료 다운로드</span></button>
-        <button class="folder" type="button" data-folder="notices"><span class="folder-icon blue" aria-hidden="true"></span><span class="folder-name">공지사항</span><span class="folder-description">수업 안내</span></button>
-        <button class="folder" type="button" data-folder="schedule"><span class="folder-icon peach" aria-hidden="true"></span><span class="folder-name">공개 일정</span><span class="folder-description">날짜와 장소</span></button>
+        <button class="folder featured" type="button" data-folder="materials"><span class="folder-icon green" aria-hidden="true"></span><span class="folder-count" data-folder-count="materials" hidden></span><span class="folder-name">오늘 수업자료</span><span class="folder-description">오늘의 학습</span></button>
+        <button class="folder" type="button" data-folder="downloads"><span class="folder-icon yellow" aria-hidden="true"></span><span class="folder-count" data-folder-count="downloads" hidden></span><span class="folder-name">전체 수업자료</span><span class="folder-description">자료 다운로드</span></button>
+        <button class="folder" type="button" data-folder="notices"><span class="folder-icon blue" aria-hidden="true"></span><span class="folder-count" data-folder-count="notices" hidden></span><span class="folder-name">공지사항</span><span class="folder-description">수업 안내</span></button>
+        <button class="folder" type="button" data-folder="schedule"><span class="folder-icon peach" aria-hidden="true"></span><span class="folder-count" data-folder-count="schedule" hidden></span><span class="folder-name">공개 일정</span><span class="folder-description">날짜와 장소</span></button>
         <button class="folder" type="button" data-folder="about"><span class="folder-icon cream" aria-hidden="true"></span><span class="folder-name">수업방 소개</span></button>
       </nav>
       <p class="desktop-hint">폴더를 선택하여 내용을 확인하세요.</p>
@@ -65,7 +65,7 @@
       <section id="search-panel" class="folder-panel" hidden><form class="search" id="search"><input id="query" type="search" aria-label="검색어" placeholder="자료와 공지 찾기" required><button class="primary">검색</button></form><div id="results" aria-live="polite"></div></section>
     </div>
   </dialog>
-  <script src="../app.js?v=attachments-20mb-1" defer></script>
+  <script src="../app.js?v=folder-count-1" defer></script>
   <script src="desktop.js" defer></script>
 </body>
 </html>

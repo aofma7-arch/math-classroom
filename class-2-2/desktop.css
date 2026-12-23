@@ -19,7 +19,8 @@ button:disabled{cursor:not-allowed;opacity:.6}[hidden]{display:none!important}
 h1{font-size:clamp(36px,7vw,70px);line-height:1.12;letter-spacing:-.055em;margin:0 0 12px}
 .welcome p:last-child{margin:0;color:#385b54}
 .folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
-.folder{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;border:1px solid transparent;border-radius:15px;background:transparent;padding:19px 8px 16px;text-align:center}
+.folder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;border:1px solid transparent;border-radius:15px;background:transparent;padding:19px 8px 16px;text-align:center}
+.folder-count{position:absolute;top:12px;right:calc(50% - 55px);min-width:34px;padding:2px 8px;border:2px solid #f2f7f2;border-radius:999px;background:#265d4d;color:#fff;font-size:13px;font-weight:800;line-height:1.5;white-space:nowrap;box-shadow:0 2px 5px #193f3326}
 .folder:hover,.folder:focus-visible{background:#e3f1e8;border-color:#86aea3}.folder.featured{background:#deefe4;border:1px solid #86aea3}
 .folder-icon{--folder:#e9b956;--folder-tab:#d3a347;position:relative;display:block;width:86px;height:60px;margin:15px auto 10px;border-radius:8px 9px 10px 10px;background:var(--folder);border:1px solid #0002;box-shadow:0 5px 0 #0000000c}
 .folder-icon:before{content:"";position:absolute;width:42%;height:17px;left:0;top:-12px;border:1px solid #0002;border-bottom:0;border-radius:8px 8px 0 0;background:var(--folder-tab)}

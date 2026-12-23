@@ -47,6 +47,17 @@ function render(){
  fill('file-list',sorted.filter(x=>x.kind==='files'),'자료 준비 중');
  fill('notice-list',sorted.filter(x=>x.kind==='notices'),'등록된 공지가 없습니다.');
  fill('schedule-list',sorted.filter(x=>x.kind==='schedule').reverse(),'공개된 일정이 없습니다.');
+ const counts={
+  materials:entries.filter(item=>item.kind==='files'&&item.date===today()).length,
+  downloads:entries.filter(item=>item.kind==='files').length,
+  notices:entries.filter(item=>item.kind==='notices').length,
+  schedule:entries.filter(item=>item.kind==='schedule').length
+ };
+ document.querySelectorAll('[data-folder-count]').forEach(badge=>{
+  const count=counts[badge.dataset.folderCount]||0;
+  badge.hidden=count===0;
+  badge.textContent=count+'개';
+ });
  if(admin)renderEditor();
 }
 const initial=window.CLASSROOM_CONTENT||{notices:[],schedule:[],files:[]};
