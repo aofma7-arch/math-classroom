@@ -5,6 +5,11 @@
       "collectionGroup": "entries",
       "fieldPath": "data",
       "indexes": []
+    },
+    {
+      "collectionGroup": "chunks",
+      "fieldPath": "data",
+      "indexes": []
     }
   ]
 }

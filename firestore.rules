@@ -10,7 +10,8 @@ service cloud.firestore {
     }
     function validEntry() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['kind','title','date','text','place','filename','data'])
+      return d.keys().hasAll(['kind','title','date','text','place','filename','data'])
+        && d.keys().hasOnly(['kind','title','date','text','place','filename','data','fileId','chunkCount','fileSize'])
         && d.kind in ['notices','schedule','files']
         && d.title is string && d.title.size() > 0 && d.title.size() <= 120
         && d.date is string && d.date.size() == 10
@@ -19,7 +20,34 @@ service cloud.firestore {
         && (d.kind != 'schedule' || d.place.size() > 0)
         && d.filename is string && d.filename.size() <= 255
         && d.data is string && d.data.size() <= 955000
-        && (d.kind != 'files' || (d.filename.size() > 0 && d.data.size() > 0));
+        && (d.kind != 'files'
+          ? !d.keys().hasAny(['fileId','chunkCount','fileSize'])
+          : d.filename.size() > 0 && (inlineFile(d) || chunkedFile(d)));
+    }
+    function inlineFile(d) {
+      return !d.keys().hasAny(['fileId','chunkCount','fileSize']) && d.data.size() > 0;
+    }
+    function chunkedFile(d) {
+      return d.keys().hasAll(['fileId','chunkCount','fileSize'])
+        && d.data == ''
+        && d.fileId is string && d.fileId.matches('^[A-Za-z0-9]{20}$')
+        && d.chunkCount is int && d.chunkCount >= 1 && d.chunkCount <= 35
+        && d.fileSize is int && d.fileSize > 614400 && d.fileSize <= 20971520
+        && d.fileSize > (d.chunkCount - 1) * 614400
+        && d.fileSize <= d.chunkCount * 614400;
+    }
+    function validChunk() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['fileId','index','data']) && d.keys().hasOnly(['fileId','index','data'])
+        && d.fileId is string && d.fileId.matches('^[A-Za-z0-9]{20}$')
+        && d.index is int && d.index >= 0 && d.index < 35
+        && d.data is string && d.data.size() > 0 && d.data.size() <= 819200;
+    }
+    function readableChunk(parent) {
+      return exists(parent)
+        && get(parent).data.kind == 'files'
+        && get(parent).data.fileId == resource.data.fileId
+        && resource.data.index < get(parent).data.chunkCount;
     }
     match /settings/admin {
       allow get: if isAdmin();
@@ -29,11 +57,23 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if isAdmin() && validEntry();
       allow delete: if isAdmin();
+      match /chunks/{chunkId} {
+        allow get: if isAdmin() || readableChunk(/databases/$(database)/documents/entries/$(id));
+        allow list: if isAdmin();
+        allow create, update: if isAdmin() && validChunk();
+        allow delete: if isAdmin();
+      }
     }
     match /classes/2-2/entries/{id} {
       allow read: if true;
       allow create, update: if isAdmin() && validEntry();
       allow delete: if isAdmin();
+      match /chunks/{chunkId} {
+        allow get: if isAdmin() || readableChunk(/databases/$(database)/documents/classes/2-2/entries/$(id));
+        allow list: if isAdmin();
+        allow create, update: if isAdmin() && validChunk();
+        allow delete: if isAdmin();
+      }
     }
     match /{document=**} {
       allow read, write: if false;

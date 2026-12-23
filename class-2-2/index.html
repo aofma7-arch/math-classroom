@@ -36,8 +36,9 @@
             <label for="entry-date">날짜</label><input id="entry-date" type="date" required>
             <div id="place-field" hidden><label for="place">장소</label><input id="place" maxlength="120"></div>
             <div id="text-field"><label for="entry-text">내용</label><textarea id="entry-text" maxlength="4000"></textarea></div>
-            <div id="file-field" hidden><label for="file">첨부 파일</label><input id="file" type="file"><p class="help">파일당 최대 700KB입니다. 수정 시 파일을 선택하지 않으면 기존 파일을 유지합니다.</p></div>
+            <div id="file-field" hidden><label for="file">첨부 파일</label><input id="file" type="file"><p class="help">파일당 최대 20MB입니다. 수정 시 파일을 선택하지 않으면 기존 파일을 유지합니다.</p></div>
             <div class="toolbar"><button class="primary" type="submit">공개 저장</button><button id="cancel" type="button" hidden>수정 취소</button></div>
+            <p id="entry-status" class="status" role="status" aria-live="polite"></p>
           </form>
           <h2>등록 목록</h2><div id="edit-list"></div>
         </div>
@@ -64,7 +65,7 @@
       <section id="search-panel" class="folder-panel" hidden><form class="search" id="search"><input id="query" type="search" aria-label="검색어" placeholder="자료와 공지 찾기" required><button class="primary">검색</button></form><div id="results" aria-live="polite"></div></section>
     </div>
   </dialog>
-  <script src="../app.js?v=class-2-2-1" defer></script>
+  <script src="../app.js?v=attachments-20mb-1" defer></script>
   <script src="desktop.js" defer></script>
 </body>
 </html>
